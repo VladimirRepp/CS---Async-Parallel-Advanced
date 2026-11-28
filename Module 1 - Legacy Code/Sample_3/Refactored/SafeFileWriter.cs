@@ -6,9 +6,9 @@ namespace Sample_3.Refactored
     {
         private readonly LegacyFileWriter _legacyWriter;
 
-        public SafeFileWriter()
+        public SafeFileWriter(LegacyFileWriter legacyWriter)
         {
-            _legacyWriter = new LegacyFileWriter();
+            _legacyWriter = legacyWriter;
         }
 
         public SafeFileWriter(LegacyFileWriter legacyFileWriter)
