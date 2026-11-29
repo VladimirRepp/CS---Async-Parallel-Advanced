@@ -8,7 +8,7 @@ using System.Diagnostics;
 
 try
 {
-    ProcessStartInfo startInfo = new ProcessStartInfo("calc.exe");
+    ProcessStartInfo startInfo = new ProcessStartInfo("calc.exe"); // notepad.exe 
     using Process process = Process.Start(startInfo);
     Console.WriteLine("Калькулятор запущен...");
 
