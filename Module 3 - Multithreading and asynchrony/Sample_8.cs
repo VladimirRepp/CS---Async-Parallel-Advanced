@@ -38,9 +38,10 @@ using System.Threading.Tasks;
 
 Console.WriteLine("Начинаем расчёт характеристик.");
 
-Task<int> calculationTask = Task.Run(() =>
+Task<ulong> calculationTask = Task.Run(() =>
 {
-    int totalPower = 0;
+    ulong totalPower = 0;
+    // int будет переполнен
 
     for (int i = 0; i < 5_000_000; i++)
     {
@@ -49,7 +50,9 @@ Task<int> calculationTask = Task.Run(() =>
         int damage = 10 + i % 50;
         int defense = 5 + i % 30;
 
-        totalPower += health + damage + defense;
+        int unitPower = health + damage + defense;
+
+        totalPower += Convert.ToUInt64(unitPower);
     }
 
     return totalPower;
@@ -66,7 +69,7 @@ for (int i = 1; i <= 3; i++)
 
 // Получаем результат.
 // Здесь основной поток будет ждать, если расчёт ещё не завершён.
-int result = calculationTask.GetAwaiter().GetResult();
+ulong result = calculationTask.GetAwaiter().GetResult();
 
 Console.WriteLine($"Общая мощность противников: {result}");
 Console.WriteLine("Расчёт завершён.");
