@@ -36,10 +36,10 @@ using System.Threading.Tasks;
 // Task.Run подходит прежде всего для CPU-bound операций,
 // то есть вычислений, нагружающих процессор.
 
-Console.WriteLine("Начинаем расчёт характеристик.");
-
 Task<ulong> calculationTask = Task.Run(() =>
 {
+    Console.WriteLine("Начинаем расчёт характеристик.");
+    
     ulong totalPower = 0;
     // int будет переполнен
 
