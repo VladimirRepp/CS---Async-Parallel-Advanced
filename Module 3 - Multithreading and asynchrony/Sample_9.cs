@@ -50,8 +50,19 @@ async Task ReloadWeaponAsync()
     Console.WriteLine("Оружие перезаряжено!");
 }
 
+void CheckShooting(){
+    if(isReloading)
+        Console.WriteLine("Стрелять не можем ...");
+    else
+        Console.WriteLine("Можем стрелять!");
+}
+
+CheckShooting();
+
 // Запускаем асинхронную операцию.
 Task reloadTask = ReloadWeaponAsync();
+
+CheckShooting();
 
 // Основной поток продолжает выполнять другие действия.
 for (int i = 1; i <= 5; i++)
@@ -64,4 +75,4 @@ for (int i = 1; i <= 5; i++)
 // Дожидаемся завершения перезарядки.
 await reloadTask;
 
-Console.WriteLine("Можно снова стрелять.");
+CheckShooting();
