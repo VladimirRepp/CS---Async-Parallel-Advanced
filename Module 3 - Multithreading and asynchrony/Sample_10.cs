@@ -48,6 +48,7 @@ async Task SaveGameAsync()
     Console.WriteLine("Начато сохранение игры.");
 
     await File.WriteAllTextAsync(filePath, saveData);
+    await Task.Delay(1000);
 
     Console.WriteLine("Игровой прогресс сохранён.");
 }
@@ -64,12 +65,16 @@ async Task LoadGameAsync()
 }
 
 // Сохраняем прогресс.
-await SaveGameAsync();
+// await SaveGameAsync(); // вызвали и здесь же ждем 
+
+// Если нужно дождаться не там, где вызвали  
+Task saveGameTask = SaveGameAsync();  // вызвали, но не ждем 
 
 // Имитируем работу программы во время сохранения/загрузки.
 Console.WriteLine("Программа продолжает выполнять другие операции.");
 
+await saveGameTask();
 // Читаем сохранённые данные.
-await LoadGameAsync();
+await LoadGameAsync(); // вызвали и здесь же ждем 
 
 Console.WriteLine("Работа завершена.");
